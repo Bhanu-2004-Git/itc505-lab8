@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab 8 – Secure Registration Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>Lab 8: Input Validation & Secure Web Forms</h1>
+    <p class="subtitle">
+      Registration form with client-side validation, basic XSS hardening, and notes for SQL injection prevention.
+    </p>
+  </header>
+
+  <main>
+    <!-- SECURE REGISTRATION FORM -->
+    <section class="card">
+      <h2>Create an Account</h2>
+      <p class="hint">
+        All fields are required. Use a strong password (at least 8 characters).
+      </p>
+
+      <!-- Error + success message containers (for JS) -->
+      <div id="messageBox" aria-live="polite"></div>
+
+      <form id="registrationForm" novalidate>
+        <div class="form-row">
+          <label for="firstName">First Name</label>
+          <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            autocomplete="given-name"
+            required
+            maxlength="40"
+            pattern="^[A-Za-z\s\-']{1,40}$"
+            placeholder="Enter your first name"
+          />
+          <small class="field-hint">Only letters, spaces, hyphens, and apostrophes allowed.</small>
+        </div>
+
+        <div class="form-row">
+          <label for="lastName">Last Name</label>
+          <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            autocomplete="family-name"
+            required
+            maxlength="40"
+            pattern="^[A-Za-z\s\-']{1,40}$"
+            placeholder="Enter your last name"
+          />
+          <small class="field-hint">Only letters, spaces, hyphens, and apostrophes allowed.</small>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+            maxlength="80"
+            placeholder="you@example.com"
+          />
+          <small class="field-hint">Must be a valid email id (e.g., you@nau.edu).</small>
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            minlength="8"
+            maxlength="64"
+            autocomplete="new-password"
+            placeholder="Enter password"
+          />
+          <small class="field-hint">
+            At least 8 characters; avoid obvious passwords like “password123”.
+          </small>
+        </div>
+
+        <div class="form-row">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            required
+            minlength="8"
+            maxlength="64"
+            autocomplete="new-password"
+            placeholder="Re-enter password"
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">Register Securely</button>
+      </form>
+
+      <!-- Safe welcome message area (XSS-aware: filled with textContent in JS) -->
+      <div id="welcomeBox" class="welcome-box" aria-live="polite"></div>
+    </section>
+
+    <!-- INFO SECTION TO HELP YOUR WRITE-UP -->
+    <section class="card info-card">
+      <h2>Security Notes (For Your Report)</h2>
+      <ul>
+        <li>Client-side validation checks for empty fields, valid email format, and matching passwords.</li>
+        <li>Inputs use patterns and max lengths to reduce XSS risk (no &lt;script&gt; tags allowed in names).</li>
+        <li>JavaScript sanitizes user input before displaying it and uses <code>textContent</code> instead of <code>innerHTML</code>.</li>
+        <li>Real SQL injection prevention must be implemented on the server using parameterized queries.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>ITC 505 – Lab 8: Input Validation, XSS &amp; SQL Injection</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

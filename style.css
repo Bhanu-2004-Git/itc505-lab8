@@ -1,0 +1,215 @@
+/* Basic reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* Page background */
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+/* Header */
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  max-width: 800px;
+}
+
+.page-header h1 {
+  font-size: 1.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #9ca3af;
+}
+
+/* Main layout */
+main {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Cards (for form + info) */
+.card {
+  background-color: #020617;
+  border-radius: 0.75rem;
+  padding: 1.5rem 1.8rem;
+  box-shadow: 0 20px 25px -20px rgba(15, 23, 42, 0.9);
+  border: 1px solid #1f2937;
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  margin-bottom: 1rem;
+}
+
+/* Form styles */
+form {
+  margin-top: 0.5rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.5rem;
+  border: 1px solid #4b5563;
+  background-color: #020617;
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+input::placeholder {
+  color: #6b7280;
+}
+
+input:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px #38bdf8;
+  background-color: #020617;
+}
+
+/* Field hints */
+.field-hint {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* Submit button */
+.btn-primary {
+  margin-top: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #22c55e, #0ea5e9);
+  color: #020617;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px -12px rgba(34, 197, 94, 0.7);
+}
+
+/* Message box (errors/success) */
+#messageBox {
+  margin-bottom: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  display: none;
+}
+
+#messageBox.error {
+  display: block;
+  background-color: #7f1d1d;
+  border: 1px solid #fecaca;
+  color: #fee2e2;
+}
+
+#messageBox.success {
+  display: block;
+  background-color: #064e3b;
+  border: 1px solid #6ee7b7;
+  color: #d1fae5;
+}
+
+#messageBox ul {
+  margin-left: 1rem;
+  list-style-type: disc;
+}
+
+/* XSS-safe welcome box */
+.welcome-box {
+  margin-top: 1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  background-color: #020617;
+  border: 1px dashed #4b5563;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+/* Info card list */
+.info-card ul {
+  margin-left: 1.1rem;
+  margin-top: 0.5rem;
+  list-style-type: disc;
+}
+
+.info-card li {
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+.page-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  body {
+    padding: 1rem;
+  }
+
+  .card {
+    padding: 1.25rem 1.3rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+}
